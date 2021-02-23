@@ -6,6 +6,8 @@ In the awkward middle-point of where a fork is not needed, but would not be in t
 
 # System 1
 
+## Patches 
+
 `libhandy`: https://github.com/bloomos/libhandy-patched
 - Include elementary OS patches.
 
@@ -23,6 +25,8 @@ In the awkward middle-point of where a fork is not needed, but would not be in t
 - Enable earlypolicy for AppArmor to significantly decrease boot time.
 - Include various performance-related patches from Clear Linux.
 
+## Backports
+
 `debhelper`: https://github.com/bloomos/debhelper
 - Backport from Debian unstable (sid).
 
@@ -31,3 +35,9 @@ In the awkward middle-point of where a fork is not needed, but would not be in t
 
 `libdns-export1110`: https://packages.ubuntu.com/groovy/libdns-export1110
 - Backport from Ubuntu groovy.
+
+## Additions
+
+`feedbackd`: https://source.puri.sm/Librem5/feedbackd
+
+`runonce`: https://github.com/bloomos/runonce
