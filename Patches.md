@@ -26,7 +26,8 @@ In the awkward middle-point of where a fork is not needed, but would not be in t
 `debhelper`: https://github.com/bloomos/debhelper
 - Backport from Debian unstable (sid).
 
-`isc-dhcp-client`: backport from Ubuntu groovy (upload to GitHub TODO)
+`isc-dhcp-client`: (upload to GitHub TODO)
+- Backport from Ubuntu groovy.
 
 `libdns-export1110`: https://packages.ubuntu.com/groovy/libdns-export1110
-- Backport from Ubuntu groovy
+- Backport from Ubuntu groovy.
