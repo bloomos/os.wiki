@@ -6,37 +6,26 @@ In the awkward middle-point of where a fork is not needed, but would not be in t
 
 # System 1
 
-## libhandy
-
-https://github.com/bloomos/libhandy-patched
-
+`libhandy`: https://github.com/bloomos/libhandy-patched
 - Include elementary OS patches.
 
-## base-files
-
-https://github.com/bloomos/base-files-patched
-
+`base-files`: https://github.com/bloomos/base-files-patched
 - Include elementary OS patches.
 - Changed copy to represent Bloom System 1.
 
-## lsb
-
-https://github.com/bloomos/lsb-patched
-
+`lsb`: https://github.com/bloomos/lsb-patched
 - Include elementary OS patches to have an 'upstream' vendor.
 - Changed copy to represent Bloom System 1.
 
-## debhelper
-
-https://github.com/bloomos/debhelper
-
-- Backport from Debian unstable (sid) to Ubuntu focal.
-
-## systemd
-
-https://github.com/bloomos/systemd-patched
-
+`systemd`:  https://github.com/bloomos/systemd-patched
 - Backport of systemd 247 from Ubuntu hirsute to focal.
 - Enable opportunistic DNS over TLS.
 - Enable earlypolicy for AppArmor to significantly decrease boot time.
 - Include various performance-related patches from Clear Linux.
+
+`debhelper`: https://github.com/bloomos/debhelper
+- Backport from Debian unstable (sid).
+
+`isc-dhcp-client`: backport from Ubuntu groovy
+
+`libdns-export1110`: backport from Ubuntu groovy
