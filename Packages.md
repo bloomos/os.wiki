@@ -6,6 +6,8 @@ In the awkward middle-point of where a fork is not needed, but would not be in t
 
 # System 1
 
+Based on Ubuntu 20.04 (focal).
+
 ## Patches 
 
 `libhandy`: https://github.com/bloomos/libhandy-patched
