@@ -1,3 +1,4 @@
+# App Formats
 
 ## Flatpak vs Snaps
 
@@ -26,7 +27,7 @@
 - App backend is proprietary.
 - No (initial) way to curate selection. If using Snap Store, users have no way of knowing if the app has been tested on Bloom, works on Bloom period bc Wayland, or integrates with system features.
 
-### Solution
+## Solution
 
 Using Snap + custom tooling seems like the best way to have a "just works" experience. We want users to be able to get Slack, VSCode, and Spotify officially without weird work. We also want to curate the selection.
 
