@@ -38,7 +38,7 @@ Core tenants should be:
 **Pros:**
 
 - ABI compatibility is 1/1 and never surprising.
-- SDKs would work in IDEs .
+- SDKs would work in IDEs because we could just break into the container's file system (no need to worry about ABI).
 
 **Cons:**
 
@@ -51,19 +51,18 @@ Core tenants should be:
 
 **Pros:**
 
-- ABI compatibility is 1/1 and never surprising.
-- SDKs would work in IDEs.
-
 - Containerizing Arch Linux makes ABI incompatibility (see Cons) unsurprising.
 - Lots of packages, all guaranteed to work on Linux.
-  * A crazy 
+  * __Big win here.__
+  * A crazy amount of source packages are on the AUR if not official repos.
+
 **Cons:**
 
+- `pacman` CLI has steep learning curve:
+  * Really nice once you get the hang of it
+  * This is about 50 copy-pastes later
 - Very small ABI compatibility.
 - Unable to do things like `xdg-open` inside the container.
-
-- Limited package availability for Ubuntu (sounds crazy).
-  * PPAs are often rabbit holes and Debian packaging can be prohibitively complex.
-- Since we're on an LTS release (even if we weren't), packages could get way behind what devs need.
+- IDEs may have trouble.
 
 ## Solution
