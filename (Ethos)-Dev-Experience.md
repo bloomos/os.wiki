@@ -3,12 +3,20 @@
 Since OSTree is an immutable system, this presents a problem to developers and others who want to install custom software outside of [Snaps](https://github.com/bloomos/os/wiki/(Ethos)-Snaps). Solutions exist such as containers (Toolbox), layering over a system (Linuxbrew), etc...
 
 Core tenants should be:
-c
+- Users have access to wide variety of packages.
+- Packages should be up-to-date, potentially more-so than the underlying system.
+- Supports usecases we didn't think of:
+  * Example: how would a software dev install ROS (Robot Operating System, not a real OS) on their machine?
+  * What about things like Tensorflow?
+- Host vs. dev context should never be surprising.
+- SDKs must work in Snap IDEs such as VSCode, CLion, etc...
 
 ## Prior Art
 
-- https://github.com/containers/toolbox
-- https://brew.sh/
+- **Fedora Toolbox:** https://github.com/containers/toolbox
+  * This is a simple wrapper around `podman` (basically Docker) that runs a container with normal package manager.
+- **Linuxbrew:** https://brew.sh/
+  * Port of famous Homebrew package manager from macOS.
 
 ## Toolbox vs. Linuxbrew
 
@@ -29,6 +37,33 @@ c
 
 **Pros:**
 
-- 
+- ABI compatibility is 1/1 and never surprising.
+- SDKs would work in IDEs .
+
+**Cons:**
+
+- Limited package availability for Ubuntu (sounds crazy).
+  * PPAs are often rabbit holes and Debian packaging can be prohibitively complex.
+- Since we're on an LTS release (even if we weren't), packages could get way behind what devs need.
+- Unable to do things like `xdg-open` inside the container.
+
+### Toolbox w/ Arch Linux base
+
+**Pros:**
+
+- ABI compatibility is 1/1 and never surprising.
+- SDKs would work in IDEs.
+
+- Containerizing Arch Linux makes ABI incompatibility (see Cons) unsurprising.
+- Lots of packages, all guaranteed to work on Linux.
+  * A crazy 
+**Cons:**
+
+- Very small ABI compatibility.
+- Unable to do things like `xdg-open` inside the container.
+
+- Limited package availability for Ubuntu (sounds crazy).
+  * PPAs are often rabbit holes and Debian packaging can be prohibitively complex.
+- Since we're on an LTS release (even if we weren't), packages could get way behind what devs need.
 
 ## Solution
