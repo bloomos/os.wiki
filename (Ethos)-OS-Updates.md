@@ -13,7 +13,7 @@ Bloom System uses [OSTree](https://github.com/ostreedev/ostree) to build an immu
 
 ### `updated`
 - Daemon for checking updates
-- Since we use `updated` for both system and [Market](https://github.com/bloomos/os/wiki/(Ethos)-App-Formats), we can initially compare `/summary` branch HEADs.
+- Since we use `updated` for both system and [Market](https://github.com/bloomos/os/wiki/(Ethos)-Snaps), we can initially compare `/summary` branch HEADs.
 - If on unmetered connection, check out OSTree and Market data.
 - Prompt user if on metered connection the size of delta.
 - If automatic updates are on (important), deploy to OSTree automatically.
