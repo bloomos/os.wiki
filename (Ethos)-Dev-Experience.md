@@ -65,4 +65,50 @@ Core tenants should be:
 - Unable to do things like `xdg-open` inside the container.
 - IDEs may have trouble.
 
-## Solution
+# Solution
+
+Providing users with as much flexibility as possible is (right now, for me) the most important. If we choose containerizing Arch Linux, I think we can develop around the cons and make it "Just work" for users.
+
+## `workbench`:
+
+I don't think we should use Fedora Toolbox. It relies heavily on `podman`, which seems like bringing in a large un-needed part of our system. I'd much prefer to use [systemd-nspawn](https://wiki.archlinux.org/index.php/Systemd-nspawn) and build a wrapper around that.
+
+**For me:** https://serverfault.com/questions/995562/bind-mount-with-systemd-nspawn
+
+- Installs Arch Linux based image and puts it in the users' `~/.workbench` directory.
+  * We need our own repo to make the experience a little nicer on the Arch end. Mostly cosmetic like setting pleasant defaults.
+  * This looks like a great repo to add as well: https://github.com/arch4edu/arch4edu
+  * https://wiki.manjaro.org/index.php/Pamac provides a user-friendly CLI that looks like Homebrew.
+    1. `pamac` seems like such an odd name. Is it bike-shedding to symlink it to `pac`?
+- After installed, Workbench will start on login.
+  * https://wiki.archlinux.org/index.php/Systemd-nspawn#Using_machinectl_without_root_permissions
+- We can have pretty tight integration between Workbench and other parts of the system.
+  * Market can have "Dev Starters" that install both great apps and great Arch packages for a particular language.
+    1. Highly inspired by [VSCode Dev Containers](https://github.com/microsoft/vscode-dev-containers)
+  * I really like how Windows Terminal can choose between PowerShell, Ubuntu, etc... If Workbench is installed, we can prompt the user to make that default. If they say yes, you can click on More -> New Local Terminal to open a regular term, default is Workbench.~
+
+## `open`:
+
+If a user wanted to open a file in `~/Downloads` from Workbench, what would they do?
+
+`open` basically combines `xdg-open` and `flatpak-spawn --host`. It will try running locally, then if that fails connect to a DBus service and have the service try (which would always be on the host). The name `open` also has the added benefit of being intuitive to macOS users.
+
+So in both host and Workbench this would do as expected:
+
+```
+open ~/Downloads
+```
+
+And in the Workbench, you could run a command on the host by doing:
+
+```
+open -a env -- WAYLAND_DISPLAY=1 something
+```
+
+## The Snap issue:
+
+For example the VSCode snap (which uses classic confinement). How can I specify a Flutter SDK, GOROOT, etc I know will work?
+
+**Investigate:**
+
+- If we mount `/snap` and `/var/lib/snapd` to the container, could we run classic confinement snaps inside Workbench? This would solve basically all issues.
