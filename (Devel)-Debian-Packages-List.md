@@ -38,8 +38,8 @@ Based on Ubuntu 20.04 (focal).
 `libdns-export1110`: https://packages.ubuntu.com/groovy/libdns-export1110
 - Backport from Ubuntu groovy.
 
-`wlroots`: (upload to GitHub TODO) https://salsa.debian.org/swaywm-team/wlroots
-- Backport from Debian sid (0.12).
+`wlroots`: (upload to GitHub TODO)
+- Backport from Ubuntu hirsute.
 
 ## Additions
 
