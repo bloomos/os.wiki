@@ -46,3 +46,5 @@ Based on Ubuntu 20.04 (focal).
 `feedbackd`: https://source.puri.sm/Librem5/feedbackd
 
 `runonce`: https://github.com/bloomos/runonce
+
+`bazel`: https://docs.bazel.build/versions/4.0.0/install-ubuntu.html#install-on-ubuntu
