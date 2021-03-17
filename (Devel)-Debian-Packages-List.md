@@ -48,3 +48,5 @@ Based on Ubuntu 20.04 (focal).
 `runonce`: https://github.com/bloomos/runonce
 
 `bazel`: https://docs.bazel.build/versions/4.0.0/install-ubuntu.html#install-on-ubuntu
+
+`doas`: https://salsa.debian.org/debian/doas
